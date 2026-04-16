@@ -1,6 +1,6 @@
 # Iran Oil Network - Neo4j Aggregations
 
-[![Demo Video](https://youtu.be/-Ya-vKCpIR4)
+[Demo Video](https://youtu.be/-Ya-vKCpIR4)
 
 Showcases three Neo4j aggregation functions — `count()`, `collect()`, and `size()` — through a graph model of Iran's oil industry. Includes a slide deck and a live dashboard.
 
