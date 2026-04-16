@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard del Líder Supremo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --iran-green: #239f40;
+      --iran-white: #ffffff;
+      --iran-red: #da0000;
+      --oil-black: #0c0c0c;
+      --sand-gold: #c5a059;
+      --code-bg: #151515;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--oil-black);
+      font-family: 'Open Sans', sans-serif;
+      color: #ddd;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      border-bottom: 4px solid var(--iran-green);
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    header i {
+      font-size: 40px;
+      color: var(--iran-green);
+    }
+
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--iran-white);
+    }
+
+    header p {
+      color: #888;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .tag {
+      margin-left: auto;
+      background: var(--iran-red);
+      color: white;
+      padding: 6px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 3px;
+      border-left: 4px solid var(--sand-gold);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      border: 1px solid #333;
+      border-top: 4px solid var(--iran-green);
+      padding: 30px;
+      position: relative;
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--iran-green);
+      margin-bottom: 5px;
+    }
+
+    .card h2 span {
+      color: var(--sand-gold);
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .card .subtitle {
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      color: var(--sand-gold);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #333;
+    }
+
+    td {
+      padding: 10px 12px;
+      font-size: 14px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    td.num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      color: var(--iran-red);
+      font-size: 18px;
+    }
+
+    .field-tag {
+      display: inline-block;
+      background: rgba(35, 159, 64, 0.15);
+      border: 1px solid rgba(35, 159, 64, 0.3);
+      color: var(--iran-green);
+      padding: 2px 8px;
+      margin: 2px;
+      font-size: 12px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .pipeline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pipeline-tag {
+      display: inline-block;
+      background: rgba(197, 160, 89, 0.15);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      color: var(--sand-gold);
+      padding: 2px 8px;
+      font-size: 11px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .loading {
+      color: #555;
+      font-style: italic;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .error {
+      color: var(--iran-red);
+      padding: 20px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #333;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <i class="fa-solid fa-oil-well"></i>
+    <div>
+      <h1>Dashboard Petrolero Nacional</h1>
+      <p>Reporte solicitado por el Líder Supremo Khamenei</p>
+    </div>
+    <div class="tag">CONFIDENCIAL</div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Personal por Refinería <span>count()</span></h2>
+      <p class="subtitle">Trabajadores activos en cada planta</p>
+      <div id="staff"><p class="loading">Cargando...</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Conectividad <span>size()</span></h2>
+      <p class="subtitle">Oleoductos conectados a cada refinería</p>
+      <div id="pipelines"><p class="loading">Cargando...</p></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Campos Petroleros por Región <span>collect() + sum()</span></h2>
+      <p class="subtitle">Producción diaria en barriles</p>
+      <div id="fields"><p class="loading">Cargando...</p></div>
+    </div>
+  </main>
+
+  <footer>EQUIPO IRÁN &bull; UVG &bull; CC3089</footer>
+
+  <script>
+    const API = '/api';
+
+    async function load(endpoint, containerId, render) {
+      const el = document.getElementById(containerId);
+      try {
+        const res = await fetch(`${API}/${endpoint}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        el.innerHTML = render(data);
+      } catch (e) {
+        el.innerHTML = `<p class="error">Error: ${e.message}</p>`;
+      }
+    }
+
+    load('staff', 'staff', (rows) => {
+      if (!rows.length) return '<p class="loading">Sin datos</p>';
+      return `<table>
+        <tr><th>Refinería</th><th>Personal Activo</th></tr>
+        ${rows.map(r => `<tr><td>${r.refinery}</td><td class="num">${r.active_staff}</td></tr>`).join('')}
+      </table>`;
+    });
+
+    load('pipelines', 'pipelines', (rows) => {
+      if (!rows.length) return '<p class="loading">Sin datos</p>';
+      return `<table>
+        <tr><th>Refinería</th><th>Oleoductos</th><th>#</th></tr>
+        ${rows.map(r => `<tr>
+          <td>${r.refinery}</td>
+          <td><div class="pipeline-list">${r.pipelines.map(p => `<span class="pipeline-tag">${p}</span>`).join('')}</div></td>
+          <td class="num">${r.incoming_pipelines}</td>
+        </tr>`).join('')}
+      </table>`;
+    });
+
+    load('fields', 'fields', (rows) => {
+      if (!rows.length) return '<p class="loading">Sin datos</p>';
+      return `<table>
+        <tr><th>Región</th><th>Campos</th><th>Barriles/día</th></tr>
+        ${rows.map(r => `<tr>
+          <td>${r.region}</td>
+          <td>${r.fields.map(f => `<span class="field-tag">${f}</span>`).join('')}</td>
+          <td class="num">${r.total_barrels.toLocaleString()}</td>
+        </tr>`).join('')}
+      </table>`;
+    });
+  </script>
+</body>
+</html>
