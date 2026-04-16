@@ -1,7 +1,3 @@
-// =============================================
-// Iran Oil Industry - Data Load
-// =============================================
-
 // --- Clean database ---
 MATCH (n) DETACH DELETE n;
 
